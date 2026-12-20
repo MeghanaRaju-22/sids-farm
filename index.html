@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CattleCare | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <main class="login-wrapper">
+        <section class="login-brand">
+            <div class="brand-icon">🐄</div>
+            <h1>CattleCare</h1>
+            <p>Smart Dairy Farm Management</p>
+            <div class="brand-decoration">🌿 🐄 🌿</div>
+        </section>
+
+        <section class="login-card">
+            <h2>Welcome Back!</h2>
+            <p class="muted">Login to manage your dairy farm</p>
+
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input id="username" type="text"
+                       placeholder="Enter username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password"
+                       placeholder="Enter password" required>
+
+                <p id="errorMessage" class="error-message"></p>
+
+                <button type="submit" class="primary-btn login-btn">
+                    Login <span>→</span>
+                </button>
+            </form>
+
+            <div class="demo-login">
+                <strong>Demo Login</strong>
+                <p>Username: farmer</p>
+                <p>Password: 1234</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
