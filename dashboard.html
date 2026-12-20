@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CattleCare Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span>🐄</span>
+            <h2>CattleCare</h2>
+        </div>
+
+        <nav>
+            <a href="#overview" class="active">🏠 Dashboard</a>
+            <a href="#alerts">🔔 Alerts</a>
+            <a href="#analytics">📊 Milk Analytics</a>
+            <a href="#cattle">🐄 Cattle Management</a>
+            <a href="#health">❤️ Health Monitoring</a>
+            <a href="settings.html">⚙️ Settings</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Logout ↗</button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <!-- DASHBOARD OVERVIEW -->
+        <section id="overview" class="dashboard-section">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p id="welcomeText">Welcome back, Farmer!</p>
+                </div>
+
+                <div class="profile" id="profileDisplay">Farmer</div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🐄</div>
+                    <p>Total Cattle</p>
+                    <h2 id="totalCattle">0</h2>
+                    <small>Registered cattle</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💚</div>
+                    <p>Healthy Cattle</p>
+                    <h2 id="healthyCattle">0</h2>
+                    <small>Healthy records</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <p>Health Alerts</p>
+                    <h2 id="healthAlerts">0</h2>
+                    <small>Require attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🥛</div>
+                    <p>Today's Milk</p>
+                    <h2 id="totalMilk">0 L</h2>
+                    <small>Daily production</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALERTS -->
+        <section id="alerts" class="dashboard-section panel">
+            <h2 class="section-title">🔔 Recent Health Alerts</h2>
+            <div id="recentAlerts"></div>
+        </section>
+
+        <!-- MILK ANALYTICS -->
+        <section id="analytics" class="dashboard-section panel">
+            <h2 class="section-title">📊 Milk Analytics</h2>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Weekly Milk Production</h3>
+                    <div class="chart-container">
+                        <canvas id="milkChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Cattle Health Status</h3>
+                    <div class="chart-container">
+                        <canvas id="healthChart"></canvas>
+                    </div>
+                    <p id="healthChartSummary" class="chart-summary"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATTLE MANAGEMENT -->
+        <section id="cattle" class="dashboard-section panel">
+            <div class="section-heading">
+                <h2 class="section-title">🐄 Cattle Management</h2>
+                <button id="addCattleBtn" class="primary-btn" type="button">
+                    + Add Cattle
+                </button>
+            </div>
+
+            <div id="cattleFormBox" class="form-card hidden">
+                <h3 id="formTitle">Add New Cattle</h3>
+
+                <form id="cattleForm">
+                    <input type="hidden" id="editIndex">
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="cowId">Cattle ID</label>
+                            <input type="text" id="cowId" required>
+                        </div>
+
+                        <div>
+                            <label for="cowName">Cattle Name</label>
+                            <input type="text" id="cowName" required>
+                        </div>
+
+                        <div>
+                            <label for="cowTemp">Temperature (°C)</label>
+                            <input type="number" id="cowTemp"
+                                min="1" max="50" step="0.1" required>
+                        </div>
+
+                        <div>
+                            <label for="cowActivity">Activity (%)</label>
+                            <input type="number" id="cowActivity"
+                                min="0" max="100" required>
+                        </div>
+
+                        <div>
+                            <label for="cowMilk">Milk Production (L)</label>
+                            <input type="number" id="cowMilk"
+                                min="0" step="0.1" required>
+                        </div>
+
+                        <div>
+                            <label for="cowStatus">Health Status</label>
+                            <select id="cowStatus" required>
+                                <option value="Healthy">Healthy</option>
+                                <option value="Needs Attention">Needs Attention</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn">Save Cattle</button>
+                        <button type="button" id="cancelForm" class="secondary-btn">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cattle ID</th>
+                            <th>Name</th>
+                            <th>Temperature</th>
+                            <th>Activity</th>
+                            <th>Milk</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cattleTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- HEALTH MONITORING -->
+        <section id="health" class="dashboard-section panel">
+            <h2 class="section-title">❤️ Health Monitoring</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cattle ID</th>
+                            <th>Name</th>
+                            <th>Temperature</th>
+                            <th>Observation</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="healthTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 CattleCare. Smart Dairy Farm Management.
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
