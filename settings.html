@@ -1,0 +1,848 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CattleCare - Settings</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #263328;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #244b35;
+            color: white;
+            padding: 30px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #3d7552;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .top-header h1 {
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            background: #d9534f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .settings-container {
+            max-width: 850px;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .settings-container h2 {
+            margin-bottom: 10px;
+        }
+
+        .settings-description {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* Four buttons - one separate line each */
+
+        .settings-home {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .setting-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border: 1px solid #e0e8df;
+            border-radius: 10px;
+            background: #fbfdfb;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .setting-option:hover {
+            background: #edf5ed;
+            border-color: #7ba783;
+            transform: translateY(-2px);
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-icon {
+            width: 45px;
+            height: 45px;
+            background: #e5f1e6;
+            color: #326b42;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .option-text h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .option-text p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .arrow {
+            font-size: 22px;
+            color: #64836a;
+        }
+
+        .settings-detail {
+            display: none;
+        }
+
+        .settings-detail.active {
+            display: block;
+        }
+
+        .settings-home.hidden {
+            display: none !important;
+        }
+
+        .back-btn {
+            background: #e6eee6;
+            color: #315d3c;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #d3e4d4;
+        }
+
+        .detail-title {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd8cc;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            color: #263328;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #438553;
+        }
+
+        .save-btn {
+            background: #347447;
+            color: white;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .save-btn:hover {
+            background: #245b34;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #e5e5e5;
+            margin: 30px 0;
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toggle-row h4 {
+            margin-bottom: 5px;
+        }
+
+        .toggle-row p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .toggle {
+            width: 48px;
+            height: 25px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 19px;
+            height: 19px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle input:checked + .slider {
+            background: #39834c;
+        }
+
+        .toggle input:checked + .slider::before {
+            transform: translateX(23px);
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #2e7d43;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Dark mode */
+
+        body.dark-mode {
+            background: #17231b;
+            color: #f1f5f1;
+        }
+
+        body.dark-mode .settings-container {
+            background: #243329;
+            color: #f1f5f1;
+        }
+
+        body.dark-mode .setting-option {
+            background: #2d4032;
+            border-color: #455b49;
+            color: white;
+        }
+
+        body.dark-mode .setting-option:hover {
+            background: #354d3b;
+        }
+
+        body.dark-mode .option-icon {
+            background: #405b44;
+            color: #d7f1d9;
+        }
+
+        body.dark-mode .option-text p,
+        body.dark-mode .settings-description,
+        body.dark-mode .toggle-row p {
+            color: #bdcbbf;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select {
+            background: #344438;
+            color: white;
+            border-color: #536b57;
+        }
+
+        body.dark-mode .back-btn {
+            background: #405a45;
+            color: white;
+        }
+
+        body.dark-mode .toggle-row {
+            border-color: #435347;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .settings-container {
+                padding: 20px;
+            }
+
+            .top-header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">🐄 CattleCare</div>
+
+        <a href="dashboard.html#overview">Dashboard</a>
+        <a href="dashboard.html#alerts">Alerts</a>
+        <a href="dashboard.html#analytics">Milk Analytics</a>
+        <a href="dashboard.html#cattle">Cattle Management</a>
+        <a href="dashboard.html#health">Health Monitoring</a>
+        <a href="settings.html" class="active">Settings</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="top-header">
+            <h1>Settings</h1>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+
+        <div class="settings-container">
+
+            <!-- MAIN SETTINGS PAGE -->
+
+            <div id="settingsHome">
+
+                <h2>Settings & Preferences</h2>
+                <p class="settings-description">
+                    Manage your profile and application preferences.
+                </p>
+
+                <div class="settings-home">
+
+                    <button class="setting-option" data-page="profilePage">
+                        <div class="option-left">
+                            <div class="option-icon">👤</div>
+                            <div class="option-text">
+                                <h3>Profile</h3>
+                                <p>Manage your personal details and password</p>
+                            </div>
+                        </div>
+                        <span class="arrow">›</span>
+                    </button>
+
+                    <button class="setting-option" data-page="languagePage">
+                        <div class="option-left">
+                            <div class="option-icon">🌐</div>
+                            <div class="option-text">
+                                <h3>Language</h3>
+                                <p>Choose your preferred language</p>
+                            </div>
+                        </div>
+                        <span class="arrow">›</span>
+                    </button>
+
+                    <button class="setting-option" data-page="notificationPage">
+                        <div class="option-left">
+                            <div class="option-icon">🔔</div>
+                            <div class="option-text">
+                                <h3>Notifications</h3>
+                                <p>Manage health and milk alerts</p>
+                            </div>
+                        </div>
+                        <span class="arrow">›</span>
+                    </button>
+
+                    <button class="setting-option" data-page="appearancePage">
+                        <div class="option-left">
+                            <div class="option-icon">🎨</div>
+                            <div class="option-text">
+                                <h3>Appearance</h3>
+                                <p>Customize your display and dark mode</p>
+                            </div>
+                        </div>
+                        <span class="arrow">›</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- PROFILE PAGE -->
+
+            <div class="settings-detail" id="profilePage">
+
+                <button class="back-btn">← Back to Settings</button>
+
+                <h2 class="detail-title">👤 Profile Settings</h2>
+
+                <div class="form-group">
+                    <label for="farmerName">Farmer Name</label>
+                    <input type="text" id="farmerName" placeholder="Enter your name">
+                </div>
+
+                <button class="save-btn" id="saveProfileBtn">Save Profile</button>
+
+                <hr class="section-divider">
+
+                <h3>Change Password</h3>
+
+                <div class="form-group" style="margin-top:20px;">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword"
+                           placeholder="Enter current password">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword"
+                           placeholder="Enter new password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm new password">
+                </div>
+
+                <button class="save-btn" id="changePasswordBtn">
+                    Update Password
+                </button>
+
+                <p class="message" id="profileMessage"></p>
+
+            </div>
+
+            <!-- LANGUAGE PAGE -->
+
+            <div class="settings-detail" id="languagePage">
+
+                <button class="back-btn">← Back to Settings</button>
+
+                <h2 class="detail-title">🌐 Language Settings</h2>
+
+                <div class="form-group">
+                    <label for="languageSelect">Select Language</label>
+
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                    </select>
+                </div>
+
+                <button class="save-btn" id="saveLanguageBtn">
+                    Save Language
+                </button>
+
+                <p class="message" id="languageMessage"></p>
+
+            </div>
+
+            <!-- NOTIFICATIONS PAGE -->
+
+            <div class="settings-detail" id="notificationPage">
+
+                <button class="back-btn">← Back to Settings</button>
+
+                <h2 class="detail-title">🔔 Notification Settings</h2>
+
+                <div class="toggle-row">
+                    <div>
+                        <h4>Enable All Notifications</h4>
+                        <p>Turn all notifications on or off</p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="notificationsToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <h4>Health Notifications</h4>
+                        <p>Receive cattle health alerts</p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="healthNotifications">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <h4>Milk Notifications</h4>
+                        <p>Receive milk production updates</p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="milkNotifications">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <p class="message" id="notificationMessage"></p>
+
+            </div>
+
+            <!-- APPEARANCE PAGE -->
+
+            <div class="settings-detail" id="appearancePage">
+
+                <button class="back-btn">← Back to Settings</button>
+
+                <h2 class="detail-title">🎨 Appearance Settings</h2>
+
+                <div class="toggle-row">
+                    <div>
+                        <h4>Dark Mode</h4>
+                        <p>Enable dark theme for the application</p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <p class="message" id="appearanceMessage"></p>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+
+        // Login protection
+
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+
+        // Elements
+
+        const settingsHome = document.getElementById("settingsHome");
+        const settingButtons = document.querySelectorAll(".setting-option");
+        const detailPages = document.querySelectorAll(".settings-detail");
+        const backButtons = document.querySelectorAll(".back-btn");
+
+        // Open individual settings page
+
+        settingButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const pageId = this.dataset.page;
+
+                settingsHome.classList.add("hidden");
+
+                detailPages.forEach(page => {
+                    page.classList.remove("active");
+                });
+
+                document.getElementById(pageId).classList.add("active");
+
+            });
+
+        });
+
+        // Back to main settings
+
+        backButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                detailPages.forEach(page => {
+                    page.classList.remove("active");
+                });
+
+                settingsHome.classList.remove("hidden");
+
+            });
+
+        });
+
+        // Load profile name
+
+        const farmerName = document.getElementById("farmerName");
+
+        farmerName.value = localStorage.getItem("farmerName") || "Farmer";
+
+        // Save profile
+
+        document.getElementById("saveProfileBtn").addEventListener("click", function () {
+
+            const name = farmerName.value.trim();
+
+            if (name === "") {
+                alert("Please enter your name.");
+                return;
+            }
+
+            localStorage.setItem("farmerName", name);
+
+            document.getElementById("profileMessage").textContent =
+                "Profile saved successfully!";
+
+        });
+
+        // Change password
+
+        document.getElementById("changePasswordBtn").addEventListener("click", function () {
+
+            const current = document.getElementById("currentPassword").value;
+            const newPass = document.getElementById("newPassword").value;
+            const confirm = document.getElementById("confirmPassword").value;
+
+            const savedPassword =
+                localStorage.getItem("farmerPassword") || "1234";
+
+            const message = document.getElementById("profileMessage");
+
+            if (!current || !newPass || !confirm) {
+                message.textContent = "Please fill all password fields.";
+                return;
+            }
+
+            if (current !== savedPassword) {
+                message.textContent = "Current password is incorrect.";
+                return;
+            }
+
+            if (newPass.length < 4) {
+                message.textContent = "Password must contain at least 4 characters.";
+                return;
+            }
+
+            if (newPass !== confirm) {
+                message.textContent = "New passwords do not match.";
+                return;
+            }
+
+            localStorage.setItem("farmerPassword", newPass);
+
+            message.textContent = "Password updated successfully!";
+
+            document.getElementById("currentPassword").value = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+        });
+
+        // Language settings
+
+        const languageSelect = document.getElementById("languageSelect");
+
+        languageSelect.value =
+            localStorage.getItem("cattleLanguage") || "en";
+
+        document.getElementById("saveLanguageBtn").addEventListener("click", function () {
+
+            localStorage.setItem("cattleLanguage", languageSelect.value);
+
+            document.getElementById("languageMessage").textContent =
+                "Language preference saved successfully!";
+
+        });
+
+        // Notification settings
+
+        const allNotifications =
+            document.getElementById("notificationsToggle");
+
+        const healthNotifications =
+            document.getElementById("healthNotifications");
+
+        const milkNotifications =
+            document.getElementById("milkNotifications");
+
+        allNotifications.checked =
+            localStorage.getItem("notificationsEnabled") !== "false";
+
+        healthNotifications.checked =
+            localStorage.getItem("healthNotifications") !== "false";
+
+        milkNotifications.checked =
+            localStorage.getItem("milkNotifications") !== "false";
+
+        function saveNotifications() {
+
+            localStorage.setItem(
+                "healthNotifications",
+                healthNotifications.checked
+            );
+
+            localStorage.setItem(
+                "milkNotifications",
+                milkNotifications.checked
+            );
+
+            localStorage.setItem(
+                "notificationsEnabled",
+                healthNotifications.checked || milkNotifications.checked
+            );
+
+            allNotifications.checked =
+                healthNotifications.checked && milkNotifications.checked;
+
+            document.getElementById("notificationMessage").textContent =
+                "Notification preferences saved!";
+
+        }
+
+        allNotifications.addEventListener("change", function () {
+
+            healthNotifications.checked = this.checked;
+            milkNotifications.checked = this.checked;
+
+            saveNotifications();
+
+        });
+
+        healthNotifications.addEventListener("change", saveNotifications);
+        milkNotifications.addEventListener("change", saveNotifications);
+
+        // Appearance settings
+
+        const darkModeToggle =
+            document.getElementById("darkModeToggle");
+
+        function applyDarkMode(enabled) {
+
+            document.body.classList.toggle("dark-mode", enabled);
+
+            localStorage.setItem("cattleDarkMode", enabled);
+
+        }
+
+        darkModeToggle.checked =
+            localStorage.getItem("cattleDarkMode") === "true";
+
+        applyDarkMode(darkModeToggle.checked);
+
+        darkModeToggle.addEventListener("change", function () {
+
+            applyDarkMode(this.checked);
+
+            document.getElementById("appearanceMessage").textContent =
+                this.checked ? "Dark mode enabled!" : "Dark mode disabled!";
+
+        });
+
+        // Logout
+
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+
+            localStorage.removeItem("loggedIn");
+
+            window.location.href = "index.html";
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
